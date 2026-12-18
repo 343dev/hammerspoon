@@ -53,6 +53,18 @@ Layout names can vary by macOS version (`ABC` vs `U.S.`, `Russian` vs `Russian -
 4. Command-key combinations are passed through unchanged and do not switch layouts.
 5. `stop()` stops the event tap and clears internal tap state.
 
+## Troubleshooting
+
+If macOS restores the previous keyboard layout in a file save dialog, disable automatic input source switching:
+
+1. Open **System Settings → Keyboard**.
+2. Under **Text Input**, click **Edit**.
+3. Turn off **Automatically switch to a document's input source**.
+
+This setting can cause macOS to restore the document's input source after a successful layout change. For more information, see the [macOS Input Sources settings](https://support.apple.com/guide/mac-help/change-input-sources-settings-mchl84525d76/mac).
+
+If the Spoon does not respond to Command taps, run `hs.eventtap.isSecureInputEnabled()` in the Hammerspoon Console while the affected window has focus. If it returns `true`, macOS prevents Hammerspoon from receiving keyboard events.
+
 ## API
 
 Public API is documented in Hammerspoon docstring format in `init.lua` and collected in `docs.json`.
